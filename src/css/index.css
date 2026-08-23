@@ -165,3 +165,36 @@ body {
   border-color: var(--chalk);
   background: #ffffff0a;
 }
+
+
+.board {
+  position: relative;
+}
+
+.win-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 4px;
+  width: var(--len);
+  background: var(--chalk);
+  border-radius: 4px;
+  box-shadow: 0 0 8px var(--chalk);
+  transform: translate(-50%, -50%) rotate(var(--angle)) scaleX(0);
+  animation: drawLine 0.35s ease-out 0.1s forwards;
+}
+
+@keyframes drawLine {
+  to { transform: translate(-50%, -50%) rotate(var(--angle)) scaleX(1); }
+}
+
+.win-line.row-0 { top: 16.66%; left: 50%; --len: 92%; --angle: 0deg; }
+.win-line.row-1 { top: 50%;    left: 50%; --len: 92%; --angle: 0deg; }
+.win-line.row-2 { top: 83.33%; left: 50%; --len: 92%; --angle: 0deg; }
+
+.win-line.col-0 { top: 50%; left: 16.66%; --len: 92%;  --angle: 90deg; }
+.win-line.col-1 { top: 50%; left: 50%;    --len: 92%;  --angle: 90deg; }
+.win-line.col-2 { top: 50%; left: 83.33%; --len: 92%;  --angle: 90deg; }
+
+.win-line.diag-1 { top: 50%; left: 50%; --len: 130%; --angle: 45deg; }
+.win-line.diag-2 { top: 50%; left: 50%; --len: 130%; --angle: -45deg; }
