@@ -7,12 +7,10 @@ export type BoardProps = {
 
 function Board({ onCellClick, board }: BoardProps) {
   return (
-    <div>
-        {
-            board.map((value, index) => (
-                <Cell key={index} onClick={() => onCellClick(index)} value={value}/>
-            ))
-        }
+    <div className="board">
+      {board.map((value, index) => (
+        <Cell key={index} onClick={() => onCellClick(index)} value={value} />
+      ))}
     </div>
   );
 }

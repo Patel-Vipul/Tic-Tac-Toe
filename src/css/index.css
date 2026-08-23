@@ -1,0 +1,167 @@
+:root {
+  --board-bg: #1f2d24;
+  --board-bg-dark: #16211a;
+  --chalk: #ede8dd;
+  --chalk-dim: #ede8dd99;
+  --x-color: #f2c14e;
+  --o-color: #6fb1b8;
+  --line: #3a4a3d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 0%, #2a3a2f, #0f1712 80%);
+  font-family: "Space Mono", monospace;
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.chalkboard {
+  background: var(--board-bg);
+  background-image:
+    radial-gradient(circle at 20% 30%, #ffffff08 0%, transparent 6%),
+    radial-gradient(circle at 70% 60%, #ffffff06 0%, transparent 8%),
+    radial-gradient(circle at 40% 80%, #ffffff05 0%, transparent 5%);
+  border: 10px solid #4a3626;
+  border-radius: 10px;
+  box-shadow:
+    0 20px 50px #00000080,
+    inset 0 0 40px #00000060;
+  padding: 36px 40px 32px;
+  text-align: center;
+  width: min(90vw, 380px);
+}
+
+.title {
+  font-family: "Caveat", cursive;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--chalk);
+  margin: 0 0 4px;
+  letter-spacing: 2px;
+  transform: rotate(-1deg);
+}
+
+.subtitle {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--chalk-dim);
+  margin: 0 0 24px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto 24px;
+  position: relative;
+}
+
+/* hand-drawn grid lines via box-shadow on cells, slightly uneven for chalk feel */
+.cell {
+  background: transparent;
+  border: none;
+  border-right: 2.5px solid var(--line);
+  border-bottom: 2.5px solid var(--line);
+  font-family: "Caveat", cursive;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.15s ease;
+}
+
+.cell:nth-child(3n) {
+  border-right: none;
+}
+.cell:nth-child(n + 7) {
+  border-bottom: none;
+}
+
+.cell:hover:not(:disabled) {
+  background: #ffffff08;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell.x {
+  color: var(--x-color);
+  transform: rotate(-2deg);
+}
+.cell.o {
+  color: var(--o-color);
+  transform: rotate(1.5deg);
+}
+
+.cell.filled {
+  animation: chalkDraw 0.25s ease-out;
+}
+
+@keyframes chalkDraw {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(var(--tilt, 0deg));
+  }
+}
+
+.status {
+  font-size: 1.1rem;
+  color: var(--chalk);
+  min-height: 28px;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+
+.status .mark-x {
+  color: var(--x-color);
+}
+.status .mark-o {
+  color: var(--o-color);
+}
+
+.reset-btn {
+  font-family: "Space Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--chalk-dim);
+  border: 1.5px solid var(--chalk-dim);
+  border-radius: 4px;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.reset-btn:hover {
+  color: var(--chalk);
+  border-color: var(--chalk);
+  background: #ffffff0a;
+}

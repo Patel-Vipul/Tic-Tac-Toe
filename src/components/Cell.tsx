@@ -4,7 +4,17 @@ export type CellProps = {
 };
 
 function Cell({ onClick, value }: CellProps) {
-  return <button onClick={onClick}>{value}</button>;
+  return (
+    <button
+      className={`cell ${value ? "filled" : ""} ${
+        value === "X" ? "x"
+        : value === "O" ? "o"
+        : ""
+      }`}
+      onClick={onClick}>
+      {value}
+    </button>
+  );
 }
 
 export default Cell;

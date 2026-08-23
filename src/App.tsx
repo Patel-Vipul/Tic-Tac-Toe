@@ -1,6 +1,8 @@
 import React from "react";
 import Board from "./components/Board";
 
+import "./css/index.css";
+
 function App() {
   const [board, setBoard] = React.useState<(string | null)[]>(() =>
     Array(9).fill(null),
@@ -52,15 +54,39 @@ function App() {
     }
   };
 
+   const handleReset = () => {
+    setBoard(Array(9).fill(null));
+    setIsX(true);
+    setWinner(null);
+  };
+
   return (
-    <div>
-      <Board board={board} onCellClick={handleClick} />
-      <div>
-        {winner === "Draw" ?
-          "It's a draw!"
-        : winner ?
-          `Winner: ${winner}`
-        : null}
+    <div className="app">
+      <div className="chalkboard">
+        <h1 className="title">tic · tac · toe</h1>
+        <p className="subtitle">two player</p>
+        <Board board={board} onCellClick={handleClick} />
+        <div className="status">
+          {winner === "Draw" ?
+            "it's a draw!"
+          : winner ?
+            <>
+              winner:{" "}
+              <span className={winner === "X" ? "mark-x" : "mark-o"}>
+                {winner}
+              </span>
+            </>
+          : <>
+              turn:{" "}
+              <span className={isX ? "mark-x" : "mark-o"}>
+                {isX ? "X" : "O"}
+              </span>
+            </>
+          }
+        </div>
+        <button className="reset-btn" onClick={handleReset}>
+          new game
+        </button>
       </div>
     </div>
   );
